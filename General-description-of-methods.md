@@ -1,6 +1,6 @@
 ## GraphQlWhere
 #### Required parameters
-- Name `Where`, Type `ListGraphType<WhereExpressionGraph>`
+- Name `where`, Type `ListGraphType<WhereExpressionGraph>`
 
 #### Overload
 ```C#
@@ -9,7 +9,7 @@ GraphQlWhere(IResolveFieldContext<object> context)
 
 ## GraphQlOrder
 #### Required parameters
-- Name `OrderBy`, Type `StringGraphType`
+- Name `orderBy`, Type `StringGraphType`
 
 #### Overload
 ```C#
@@ -19,8 +19,8 @@ GraphQlOrder(IResolveFieldContext<object> context, string defaultOrder = "")
 
 ## GraphQlPagination
 #### Required parameters
-- Name `Take`, Type `IntGraphType`
-- Name `Skip`, Type `IntGraphType`
+- Name `take`, Type `IntGraphType`
+- Name `skip`, Type `IntGraphType`
 
 #### Overload
 ```C#
