@@ -14,13 +14,3 @@ public void ConfigureServices(IServiceCollection services)
     ...
 }
 ```
-
-Set the converter in your schema to "DefaultNameConverter", for example
-
-```C#
-public GraphQLSchema(IServiceProvider services) : base(services)
-{
-  Query = services.GetRequiredService<MainQuery>();
-  NameConverter = new DefaultNameConverter();
-}
-```
