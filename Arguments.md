@@ -22,29 +22,29 @@
 query {
   students(
     where: [
-      { Path: "enrollmentDate", Comparison: "lessThanOrEqual", Value: "2005-01-01" },
+      { path: "enrollmentDate", comparison: "lessThanOrEqual", value: "2005-01-01" },
       {
         groupedExpressions: [
-          {path: "Enrollments[Course.Title]", comparison: "equal", value: "Chemistry", connector: "or"},
-          {path: "Enrollments[Course.Title]", comparison: "equal", value: "Literature"}
+          {path: "enrollments[course.title]", comparison: "equal", value: "Chemistry", connector: "or"},
+          {path: "enrollments[course.title]", comparison: "equal", value: "Literature"}
         ]
       },
-      { Path: "Enrollments[Course.Title]", comparison: "in", Value: ["Trigonometry", "Calculus"], negate: true },
+      { path: "enrollments[course.title]", comparison: "in", value: ["Trigonometry", "Calculus"], negate: true }
     ]
   ) {
-    ID
-    LastName
-    EnrollmentDate
-    Enrollments(
+    iD
+    lastName
+    enrollmentDate
+    enrollments(
       where: [
         {
           Path: "grade", Comparison: "in", Value: ["A", "B"]
         }
       ]
     ) {
-      Grade
-      Course {
-        Title
+      grade
+      course {
+        title
       }
     }
   }
