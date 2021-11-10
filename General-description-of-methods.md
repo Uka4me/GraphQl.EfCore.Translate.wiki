@@ -1,6 +1,6 @@
 ## GraphQlWhere
 #### Required parameters GraphQL
-- Name `where`, Type `ListGraphType<WhereExpressionGraph>`
+- Name `where`, Type `ListGraphType<WhereExpressionGraph>` [More about WhereExpressionGraph](https://github.com/Uka4me/GraphQl.EfCore.Translate/wiki/Arguments)
 
 #### Overload
 ```C#
