@@ -38,7 +38,7 @@ query {
     enrollments(
       where: [
         {
-          Path: "grade", Comparison: "in", Value: ["A", "B"]
+          path: "grade", comparison: "in", value: ["A", "B"]
         }
       ]
     ) {
