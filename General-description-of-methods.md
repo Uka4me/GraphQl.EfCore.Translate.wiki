@@ -1,5 +1,5 @@
 ## GraphQlWhere
-#### Required parameters
+#### Required parameters GraphQL
 - Name `where`, Type `ListGraphType<WhereExpressionGraph>`
 
 #### Overload
@@ -8,7 +8,7 @@ GraphQlWhere(IResolveFieldContext<object> context)
 ```
 
 ## GraphQlOrder
-#### Required parameters
+#### Required parameters GraphQL
 - Name `orderBy`, Type `StringGraphType`
 
 #### Overload
@@ -18,7 +18,7 @@ GraphQlOrder(IResolveFieldContext<object> context, string defaultOrder = "")
 `defaultOrder` - indicates the field by which you want to sort by default
 
 ## GraphQlPagination
-#### Required parameters
+#### Required parameters GraphQL
 - Name `take`, Type `IntGraphType`
 - Name `skip`, Type `IntGraphType`
 
@@ -28,7 +28,7 @@ GraphQlPagination(IResolveFieldContext<object> context)
 ```
 
 ## GraphQlSelect
-#### Required parameters
+#### Required parameters GraphQL
 - Not required
 
 #### Overload
