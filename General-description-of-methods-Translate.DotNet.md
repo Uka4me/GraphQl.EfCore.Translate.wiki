@@ -1,3 +1,14 @@
+## GraphQl
+#### Required parameters GraphQL
+- Name `where`, Type `ListGraphType<WhereExpressionGraph>`
+
+#### Overload
+```C#
+GraphQl(IResolveFieldContext<object> context, string? path = null, string defaultOrder = "")
+```
+- `path` - allows you to pass a nested part of a GraphQL query (used if the root of the query does not belong to the requested object, such as when injecting PageInfo)
+- `defaultOrder` - indicates the field by which you want to sort by default
+
 ## GraphQlWhere
 #### Required parameters GraphQL
 - Name `where`, Type `ListGraphType<WhereExpressionGraph>`
@@ -17,7 +28,7 @@ GraphQlWhere(IResolveFieldContext<object> context)
 ```C#
 GraphQlOrder(IResolveFieldContext<object> context, string defaultOrder = "")
 ```
-`defaultOrder` - indicates the field by which you want to sort by default
+- `defaultOrder` - indicates the field by which you want to sort by default
 
 ## GraphQlPagination
 #### Required parameters GraphQL
@@ -36,6 +47,6 @@ GraphQlPagination(IResolveFieldContext<object> context)
 #### Overload
 ```C#
 GraphQlSelect(IResolveFieldContext<object> context)
-GraphQlSelect(IResolveFieldContext<object> context, IEnumerable<object> fields)
+GraphQlSelect(IResolveFieldContext<object> context, string? path = null)
 ```
-`fields` - allows you to pass a nested part of a GraphQL query (Used if the request root does not belong to the requested object (An example of pagination will be added))
+- `path` - allows you to pass a nested part of a GraphQL query (used if the root of the query does not belong to the requested object, such as when injecting PageInfo)
