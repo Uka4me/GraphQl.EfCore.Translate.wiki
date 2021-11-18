@@ -18,7 +18,7 @@ GraphQl(IResolveFieldContext<object> context, string? path = null, string defaul
 GraphQlWhere(IResolveFieldContext<object> context)
 ```
 
-[More about WhereExpressionGraph and Example](https://github.com/Uka4me/GraphQl.EfCore.Translate/wiki/4.-Arguments#where)
+[More about WhereExpressionGraph and Example](https://github.com/Uka4me/GraphQl.EfCore.Translate/wiki/Arguments#where)
 
 ## GraphQlOrder
 #### Required parameters GraphQL
