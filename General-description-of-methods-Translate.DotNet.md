@@ -46,7 +46,6 @@ GraphQlPagination(IResolveFieldContext<object> context)
 
 #### Overload
 ```C#
-GraphQlSelect(IResolveFieldContext<object> context)
 GraphQlSelect(IResolveFieldContext<object> context, string? path = null)
 ```
 - `path` - allows you to pass a nested part of a GraphQL query (used if the root of the query does not belong to the requested object, such as when injecting PageInfo)
