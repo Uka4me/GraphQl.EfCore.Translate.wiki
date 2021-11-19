@@ -1,6 +1,6 @@
 ## GraphQl
 #### Required parameters GraphQL
-- Name `where`, Type `ListGraphType<WhereExpressionGraph>`
+- Parameters of methods `GraphQlWhere`, `GraphQlOrder`, `GraphQlPagination`, `GraphQlSelect`
 
 #### Overload
 ```C#
