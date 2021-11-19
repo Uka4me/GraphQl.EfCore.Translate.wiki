@@ -9,3 +9,4 @@
   + [DotNet](https://github.com/Uka4me/GraphQl.EfCore.Translate/wiki/General-description-of-methods-Translate.DotNet)
   + [HotChocolate](https://github.com/Uka4me/GraphQl.EfCore.Translate/wiki/General-description-of-methods-Translate.HotChocolate)
 * [Arguments](https://github.com/Uka4me/GraphQl.EfCore.Translate/wiki/Arguments)
+* [Calculated fields](https://github.com/Uka4me/GraphQl.EfCore.Translate/wiki/Calculated-fields)
