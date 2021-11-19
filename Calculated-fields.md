@@ -61,4 +61,4 @@ public Query() {
 - `CalculatedField` - Is a constant and contains the string.
 - `CalculatedField2` - This field contains a lambda function where we count the number of "A" grades a student has.
 
-In our example, we change the parameter `x` to `source` by calling 'Expression.Invoke`.
+In our example, we change the parameter `x` to `source` by calling `Expression.Invoke`.
