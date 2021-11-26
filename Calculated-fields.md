@@ -1,22 +1,15 @@
 To add calculated fields, use the following method:
 
-#### GraphQl.EfCore.Translate.DotNet
 ```C#
-using GraphQl.EfCore.Translate.DotNet;
+using GraphQl.EfCore.Translate;
 
-EfCoreExtensionsDotNet.AddCalculatedField<TEntity>(string path, Func<Expression, Expression> func);
+EfCoreExtensions.AddCalculatedField<TSource, TValue>(Expression<Func<TSource, TValue>> selector, Expression<Func<TSource, TValue>> func);
 ```
 
-#### GraphQl.EfCore.Translate.HotChocolate
-```C#
-using GraphQl.EfCore.Translate.HotChocolate;
-
-EfCoreExtensionsHotChocolate.AddCalculatedField<TEntity>(string path, Func<Expression, Expression> func);
-```
-
-- `TEntity` - The type of model to which the calculated field is added
-- `path` - Name of the property in the model
-- `func` - The function accepts and returns Expression `(source => { return ... })` - `source` - Has the ParameterExpression type and points to the parameter of the called object
+- `TSource` - The type of model to which the calculated field is added
+- `TValue` - Property type in model
+- `selector` - Specifying a Property in a Model
+- `func` - Lambda function to calculate a value
 
 ## Let's get started
 
@@ -43,22 +36,22 @@ The hardest part is over :sweat_smile:
 Now we can call `AddCalculatedField`. It is advisable to select a select location that is a Singlton in DI to add. For example, I will add calls to Query classes.
 
 ```C#
+using GraphQl.EfCore.Translate;
+
 public Query() {
 
-   EfCoreExtensionsHotChocolate.AddCalculatedField<Student>("CalculatedField", (source) => {
-     return Expression.Constant("The \"calculatedField2\" field contains the number of evaluations equal to A for all its subjects", typeof(string));
-   });
+   EfCoreExtensions.AddCalculatedField<Student, string>(
+	x => x.CalculatedField,
+	x => @"The ""calculatedField2"" field contains the number of evaluations equal to A for all its subjects"
+   );
 
-   EfCoreExtensionsHotChocolate.AddCalculatedField<Student>("CalculatedField2", (source) => {
-     var parameter = (ParameterExpression)source;
-     Expression<Func<Student, int>> func = x => x.Enrollments.Count(e => e.Grade == Grade.A);
-     return Expression.Lambda(Expression.Invoke(func, parameter), parameter).Body;
-   });
+   EfCoreExtensions.AddCalculatedField<Student, int>(
+	x => x.CalculatedField2,
+	x => x.Enrollments.Count(e => e.Grade == Grade.A)
+   );
 
 }
 ```
 
 - `CalculatedField` - Is a constant and contains the string.
 - `CalculatedField2` - This field contains a lambda function where we count the number of "A" grades a student has.
-
-In our example, we change the parameter `x` to `source` by calling `Expression.Invoke`.
