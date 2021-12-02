@@ -14,8 +14,8 @@
   + `IN` - Determines if the object matches any of the specified in the array
   + `INDEX_OF`
 - `case` - Case-sensitive for comparison. Used only with `comparison` type string: `IN`, `EQUAL`, `STARTS_WITH`, `ENDS_WITH`, `CONTAINS`, `INDEX_OF`
-  + ORIGINAL
-  + IGNORE
+  + `ORIGINAL`
+  + `IGNORE`
 - `negate` - Negation of expression. Accepts the values ​​`true` or `false`
 - `value` - `string` or `string[]`
 - `connector` - Boolean operator for groupedExpressions:
